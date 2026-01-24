@@ -21,8 +21,8 @@ const Gallery = () => {
     };
 
     return (
-        <div id="gallery" style={{ padding: '2rem' }}>
-            <h2>Gallery</h2>
+        <div id="gallery" style={{ padding: '2rem', backgroundColor: '#2a2a2a', color: '#fff' }}>
+            <h2 style={{ textAlign: 'center', marginBottom: '2rem' }}>Gallery</h2>
             <Slider {...settings}>
                 {images.map((src, index) => (
                     <div key={index}>

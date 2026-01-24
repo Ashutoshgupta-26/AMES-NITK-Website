@@ -1,28 +1,34 @@
+import fishImg from '../assets/Fish.png';
+import autoImg from '../assets/auto.png';
+import gapImg from '../assets/gap.webp';
+import trackImg from '../assets/track.jpg';
+import lakeImg from '../assets/lake.jpeg';
+
 const eventsData = [
   {
-    title: "Project 1",
+    title: "Smart Fish Counting System",
     details: "Details about it - (Absolutely! You can explore our design services for 30-days. Plus, we offer a complimentary personalized 60-minute onboarding session to get you started.)",
-    image: "https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=800&q=80"
+    image: fishImg
   },
   {
-    title: "Project 2",
+    title: "Automation of Fish Breeding Systems",
     details: "lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    image: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=800&q=80"
+    image: autoImg
   },
   {
-    title: "Project 3",
+    title: "Variable Gap Fish Sorting System",
     details: "A high-energy workshop where teams rapidly prototype and test ideas with guidance from industry experts.",
-    image: "https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=800&q=80"
+    image: gapImg
   },
   {
-    title: "Project 4",
+    title: "Vehicle Tracking System",
     details: "Monthly sessions with guest speakers from leading tech firms, sharing insights on current trends and innovations.",
-    image: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80"
+    image: trackImg
   },
   {
-    title: "Project 5",
+    title: "NITK Lake Water Saving System",
     details: "lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    image: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=800&q=80"
+    image: lakeImg
   }
 ];
 

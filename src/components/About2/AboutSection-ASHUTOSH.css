@@ -185,6 +185,15 @@
 /* Responsive */
 @media (max-width: 900px) {
   .as-info-card, .as-info-row.as-reverse { flex-direction: column !important; text-align: center; }
-  .as-members-grid { grid-template-columns: repeat(2, 1fr); }
-  .as-backbone-top-row { flex-direction: column; align-items: center; }
+  .as-members-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .as-backbone-top-row { flex-direction: column; align-items: center; gap: 1.5rem; }
+  .as-member-card.as-large { width: 100%; max-width: 350px; }
+  .as-heading-title { font-size: 2.2rem; }
+}
+
+@media (max-width: 600px) {
+  .as-members-grid { grid-template-columns: 1fr; }
+  .as-content-wrapper { padding: 0 1.5rem; }
+  .as-card-sub-title { font-size: 1.8rem; }
+  .as-heading-title { font-size: 1.8rem; }
 }

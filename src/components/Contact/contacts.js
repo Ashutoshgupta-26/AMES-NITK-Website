@@ -26,12 +26,18 @@ const Contact = () => {
             {/* The horizontal line will be placed here now */}
             <div className="line"></div>
             <div className="below-part">Stay Tuned and Follow Us!!</div>
-            <div className="media-overlay-text">
-             <div className="handles"> <div className="social-tag"> <a href="https://www.instagram.com/ames.nitk?igsh=MXN0cjlxNmN5anE5cA==" target="_blank" rel="noopener noreferrer">@ames.nitk</a></div>
-              <div className="organization"><a href="https://www.linkedin.com/company/association-of-mechanical-engineering-students-nitk/" target="_blank" rel="noopener noreferrer">
-                Association of Mechanical Engineering Students, NITK</a>
+            <div className="handles">
+              <div className="social-tag">
+                <a href="https://www.instagram.com/ames.nitk?igsh=MXN0cjlxNmN5anE5cA==" target="_blank" rel="noopener noreferrer">@ames.nitk</a>
               </div>
-              <div className="social-tag1" ><a href='https://www.youtube.com/@AMESNITK' tareget="_blank" rel="noopener noreferrer">@AMESNITK</a></div></div>
+              <div className="organization">
+                <a href="https://www.linkedin.com/company/association-of-mechanical-engineering-students-nitk/" target="_blank" rel="noopener noreferrer">
+                  Association of Mechanical Engineering Students, NITK
+                </a>
+              </div>
+              <div className="social-tag1">
+                <a href='https://www.youtube.com/@AMESNITK' target="_blank" rel="noopener noreferrer">@AMESNITK</a>
+              </div>
             </div>
             <section className="media-links">
               <div className="media-link1">

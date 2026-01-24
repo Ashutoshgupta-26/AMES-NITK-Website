@@ -4,11 +4,10 @@ import Contact from '../Contact/contacts';
 import './Homepage.css';
 import bannerImage from '../../assets/bg1.png';
 import visionIcon from '../../assets/vision.png';
-import Footer from '../Footer/footer';
-
-const year = new Date().getFullYear();
+import useTypewriter from '../../animation/useTypwriter2';
 
 const HomePage = () => {
+  const typewrite = useTypewriter(); 
   const [hoveredCard, setHoveredCard] = React.useState(null);
 
   return (
@@ -20,14 +19,13 @@ const HomePage = () => {
             <img src={bannerImage} alt="Banner" className="hero-image" />
           </div>
 
-          {/* Gradient Overlay */}
           <div className="gradient-overlay"></div>
 
-          {/* Centered Text Overlay */}
           <div className="overlay-text">
             <div className="main-title">Association of Mechanical Engineering Students (AMES)</div>
             <div className="sub-title">National Institute of Technology, Karnataka (NITK)</div>
-            <div className="moto">Connecting gears of innovation across generations</div>
+            {/* The variable is now available within the scope of the return */}
+            <div className="moto">{typewrite}</div>
           </div>
         </div>
       </section>
@@ -77,20 +75,10 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* ===== ABOUT, CONTACT, FOOTER ===== */}
+      {/* ===== ABOUT, CONTACT ===== */}
       <div className="dashed-divider"></div>
       <About />
       <Contact />
-       <footer className="footer" id="contact">
-        <Footer />
-      </footer>
-
-      <div className="dashed-divider bottom"></div>
-      <ul className="footer-bottom">
-        <li className="footer-text">© {year} AMES. All rights reserved.</li>
-        <li className="footer-text2"><a href="#">Privacy Policy</a></li>
-        <li className="footer-text3"><a href="#">Terms of Service</a></li>
-      </ul>
     </div>
   );
 };

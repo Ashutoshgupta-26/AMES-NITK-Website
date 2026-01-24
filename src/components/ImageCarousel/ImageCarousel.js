@@ -1,88 +1,139 @@
-import Slider from 'react-slick';
-// import { FaHeart, FaShareAlt, FaPlus } from 'react-icons/fa';
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
+import React, { useState } from 'react';
 import './ImageCarousel.css';
+import fishImg from '../../assets/Fish.png';
+import autoImg from '../../assets/auto.png';
+import gapImg from '../../assets/gap.webp';
+import trackImg from '../../assets/track.jpg';
+import lakeImg from '../../assets/lake.jpeg';
 
 const cards = [
   {
-    title: 'Project 1',
-    price: 'Smart Fish Counting System',
-    color: '#f7842b',
-    img: '/fish.png',
+    title: 'Smart Fish Counting System',
+    caption: 'Smart Fish Counting System',
+    img: fishImg,
   },
   {
-    title: 'Project 2',
-    price: 'Automation of Fish Breeding Systems',
-    color: '#2a2a2a',
-    img: '/farm.jpg',
+    title: 'Automation of Fish Breeding Systems',
+    caption: 'Automation of Fish Breeding Systems',
+    img: autoImg,
   },
   {
-    title: 'Project 3',
-    price: 'Variable Gap Fish Sorting System',
-    color: '#232323',
-    img: '/sort.webp',
+    title: 'Variable Gap Fish Sorting System',
+    caption: 'Variable Gap Fish Sorting System',
+    img: gapImg,
   },
   {
-    title: 'Project 4',
-    price: 'Vehicle Tracking System',
-    color: '#ffb347',
-    img: '/v.jpg',
+    title: 'Vehicle Tracking System',
+    caption: 'Vehicle Tracking System',
+    img: trackImg,
   },
   {
-    title: 'Project 5',
-    price: 'NITK Lake Water Saving System',
-    color: '#444444',
-    img: '/l.jpg',
+    title: 'NITK Lake Water Saving System',
+    caption: 'NITK Lake Water Saving System',
+    img: lakeImg,
   },
 ];
 
 function ImageCarousel() {
-  const settings = {
-    dots: true,
-    infinite: true,
-    speed: 600,
-    slidesToShow: 3,
-    slidesToScroll: 1,
-    centerMode: true,
-    centerPadding: '0px',
-    autoplay: true,
-    autoplaySpeed: 2500,
-    arrows: false,
-    pauseOnHover: true,
-    responsive: [
-      {
-        breakpoint: 900,
-        settings: {
-          slidesToShow: 1,
-          centerMode: false,
-        },
-      },
-    ],
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const goToPrevious = () => {
+    setCurrentIndex((prevIndex) => 
+      prevIndex === 0 ? cards.length - 1 : prevIndex - 1
+    );
+  };
+
+  const goToNext = () => {
+    setCurrentIndex((prevIndex) => 
+      prevIndex === cards.length - 1 ? 0 : prevIndex + 1
+    );
+  };
+
+  const getImageStyle = (index) => {
+    const distance = index - currentIndex;
+    const absDistance = Math.abs(distance);
+    
+    // Calculate rotation and scale based on distance from center
+    let rotation = 0;
+    let scale = 1;
+    let translateX = 0;
+    let zIndex = cards.length - absDistance;
+    let opacity = 1;
+
+    if (distance === 0) {
+      // Central image
+      scale = 1;
+      rotation = 0;
+      translateX = 0;
+    } else if (distance > 0) {
+      // Images to the right
+      rotation = 8 * distance;
+      scale = 1 - (0.15 * distance);
+      translateX = Math.min(120 * distance, 400); // Limit max translation
+      opacity = Math.max(0.3, 1 - (0.2 * distance));
+    } else {
+      // Images to the left
+      rotation = 8 * distance;
+      scale = 1 - (0.15 * Math.abs(distance));
+      translateX = Math.max(120 * distance, -400); // Limit max translation
+      opacity = Math.max(0.3, 1 - (0.2 * Math.abs(distance)));
+    }
+
+    // Limit the number of visible images on each side
+    if (absDistance > 3) {
+      opacity = 0;
+      scale = 0;
+    }
+
+    return {
+      transform: `translateX(${translateX}px) rotate(${rotation}deg) scale(${scale})`,
+      zIndex: zIndex,
+      opacity: opacity,
+    };
   };
 
   return (
-    <div className="carousel-container card-slider">
-      <Slider {...settings}>
-        {cards.map((card, idx) => (
-          <div key={idx} className="slider-card-outer">
-            <div className="slider-card" style={{ background: card.color }}>
-              {/* Removed heart and share icons for a cleaner look */}
-              <img src={card.img} alt={card.title} className="slider-card-img" />
-              <div className="slider-card-content">
-                <div className="slider-card-title">{card.title}</div>
-                <div className="slider-card-price">{card.price}</div>
+    <div className="fanned-carousel-container">
+      <div className="fanned-carousel-wrapper">
+        <button 
+          className="carousel-arrow carousel-arrow-left" 
+          onClick={goToPrevious}
+          aria-label="Previous image"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+
+        <div className="fanned-carousel">
+          {cards.map((card, index) => (
+            <div
+              key={index}
+              className={`carousel-photo ${index === currentIndex ? 'active' : ''}`}
+              style={getImageStyle(index)}
+            >
+              <div className="photo-border">
+                <img src={card.img} alt={card.title} className="photo-image" />
               </div>
-              <div className="slider-card-action">
-                <button className="slider-add-btn">Read More</button>
-              </div>
+              {index === currentIndex && (
+                <div className="photo-caption">{card.caption}</div>
+              )}
             </div>
-          </div>
-        ))}
-      </Slider>
+          ))}
+        </div>
+
+        <button 
+          className="carousel-arrow carousel-arrow-right" 
+          onClick={goToNext}
+          aria-label="Next image"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
     </div>
   );
 }
 
 export default ImageCarousel;
-

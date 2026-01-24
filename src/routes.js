@@ -5,6 +5,7 @@ import Home from './App'; // Ensure this points to the real Home component, not 
 import Events from './Pages/Gallery/Gallery';
 import Projects from './Pages/Projects/Projects';
 import Team from './Pages/Team/Team';
+import About from './Pages/About/About';
 
 const AppRoutes = () => {
   return (
@@ -13,6 +14,7 @@ const AppRoutes = () => {
       <Route path="/events" element={<Events />} />
       <Route path="/projects" element={<Projects />} />
       <Route path="/team" element={<Team />} />
+      <Route path="/about-details" element={<About />} />
     </Routes>
   );
 };
